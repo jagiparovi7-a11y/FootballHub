@@ -1,0 +1,15 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'kz.footballhub.app'
+ compileSdk 35
+ defaultConfig { applicationId 'kz.footballhub.app'; minSdk 23; targetSdk 35; versionCode 1; versionName '1.0.0' }
+ signingConfigs { release { if (System.getenv('KEYSTORE_PATH')) { storeFile file(System.getenv('KEYSTORE_PATH')); storePassword System.getenv('KEYSTORE_PASSWORD'); keyAlias System.getenv('KEY_ALIAS'); keyPassword System.getenv('KEY_PASSWORD') } } }
+ buildTypes {
+ debug { applicationIdSuffix '.debug'; resValue 'string','app_name','FootballHub Debug'; manifestPlaceholders = [appIcon:'@drawable/ic_debug']; buildConfigField 'String','API_URL','"https://debug.example.invalid"' }
+ staging { initWith debug; applicationIdSuffix '.staging'; resValue 'string','app_name','FootballHub Staging'; manifestPlaceholders = [appIcon:'@drawable/ic_staging']; buildConfigField 'String','API_URL','"https://staging.example.invalid"' }
+ release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'; if (System.getenv('KEYSTORE_PATH')) signingConfig signingConfigs.release; resValue 'string','app_name','FootballHub'; manifestPlaceholders = [appIcon:'@drawable/ic_ball']; buildConfigField 'String','API_URL','"https://api.example.invalid"' }
+ }
+ buildFeatures { buildConfig true }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { testImplementation 'junit:junit:4.13.2' }
